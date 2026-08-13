@@ -25,7 +25,7 @@ void setup()
 
 void loop()
 {
-  long newPosition = volumeEncoder.read() / 4;
+  long newPosition = volumeEncoder.read() / 2;
 
   // Volume up/down
   if (newPosition != oldPosition)
@@ -34,11 +34,13 @@ void loop()
     if (newPosition > oldPosition)
     {
       Consumer.write(MEDIA_VOLUME_DOWN);
+      // Keyboard.write(KEY_RIGHT_ARROW);
       Serial.println("Volume Down");
     }
     else
     {
       Consumer.write(MEDIA_VOLUME_UP);
+      // Keyboard.write(KEY_LEFT_ARROW);
       Serial.println("Volume Up");
     }
 
